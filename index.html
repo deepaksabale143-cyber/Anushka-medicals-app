@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="mr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#087f72"><title>अनुष्का मेडिकल</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f8f6;color:#18312e;font-family:system-ui,sans-serif}header{background:linear-gradient(135deg,#087f72,#07564f);color:#fff;padding:18px 16px;border-radius:0 0 22px 22px}.head{display:flex;gap:12px;align-items:center}.logo{font-size:28px;background:#ffffff22;padding:10px;border-radius:14px}h1{font-size:18px;margin:0}header p{font-size:12px;margin:4px 0 0;color:#d7f1eb}main{max-width:700px;margin:auto;padding:15px}.notice{background:#fff4d8;border:1px solid #eedda5;padding:11px;border-radius:12px;font-size:12px;margin:12px 0}.bar{display:flex;gap:8px;margin:12px 0}.bar input{flex:1}.field,input,textarea,select{font:inherit;padding:11px;border:1px solid #d8e6e1;border-radius:10px;background:#fff;width:100%;margin:5px 0 10px}h2{font-size:18px;margin:20px 0 10px}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.cat,.card,.panel{background:#fff;border:1px solid #dce9e5;border-radius:14px;padding:13px}.cat{text-align:left;font-weight:650;color:#075b53}.cat b{display:block;font-size:23px;margin-bottom:5px}.list{display:grid;gap:9px}.item{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#fff;border:1px solid #dce9e5;border-radius:13px;padding:12px}.item small{display:block;color:#667a75;font-size:12px;margin-top:4px}.price{font-weight:700;color:#075b53}button{border:0;border-radius:10px;padding:10px 13px;background:#087f72;color:#fff;font-weight:650}button.light{background:#e3f2ee;color:#075b53}button.red{background:#b93838}.actions{display:flex;gap:8px;flex-wrap:wrap}.panel{margin-top:14px}.hidden{display:none}.line{display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid #e5eeeb;padding:8px 0;font-size:14px}.line:last-child{border:0}footer{text-align:center;color:#6c7f79;font-size:12px;padding:20px}
+</style></head><body>
+<header><div class="head"><div class="logo">💊</div><div><h1>अनुष्का मेडिकल अँड जनरल स्टोअर्स</h1><p>Soygoan Road, Malegaon · 8208984810</p></div></div></header>
+<main>
+<div class="notice">औषधांची उपलब्धता व किंमत दुकानाशी खात्री करून घ्या. प्रिस्क्रिप्शन आवश्यक औषधे वैध प्रिस्क्रिप्शन व फार्मासिस्टच्या तपासणीनंतरच दिली जातील.</div>
+<div class="bar"><input id="search" placeholder="उत्पादन शोधा..." oninput="render()"><button class="light" onclick="adminLogin()">Admin</button></div>
+<section><h2>उत्पादन विभाग</h2><div class="grid">
+<button class="cat" onclick="setCat('सामान्य औषधे')"><b>💊</b>सामान्य औषधे</button>
+<button class="cat" onclick="setCat('आरोग्य साहित्य')"><b>🩺</b>आरोग्य साहित्य</button>
+<button class="cat" onclick="setCat('वैयक्तिक काळजी')"><b>🧴</b>वैयक्तिक काळजी</button>
+<button class="cat" onclick="setCat('जनरल स्टोअर्स')"><b>🛍️</b>जनरल स्टोअर्स</button>
+</div><p><button class="light" onclick="setCat('सर्व')">सर्व उत्पादने दाखवा</button></p></section>
+<section><h2>उपलब्ध उत्पादने</h2><div id="products" class="list"></div></section>
+<section><h2>ऑर्डर / चौकशी</h2><div class="panel"><div id="cart">कार्ट रिकामी आहे.</div><label>नाव</label><input id="cust" placeholder="तुमचे नाव"><label>मोबाईल</label><input id="phone" placeholder="मोबाईल नंबर" inputmode="tel"><label>पत्ता</label><textarea id="addr" placeholder="डिलिव्हरीचा पत्ता"></textarea><button onclick="order()">WhatsApp वर पाठवा</button></div></section>
+<section id="admin" class="panel hidden"><h2>Admin – उत्पादन जोडा</h2><p style="font-size:12px;color:#667a75">या फोनवर सेव्ह केलेली उत्पादनेच या फोनच्या अॅपमध्ये दिसतील.</p><label>उत्पादनाचे नाव</label><input id="pname" placeholder="उदा. थर्मामीटर"><label>विभाग</label><select id="pcat"><option>सामान्य औषधे</option><option>आरोग्य साहित्य</option><option>वैयक्तिक काळजी</option><option>जनरल स्टोअर्स</option></select><label>किंमत (₹)</label><input id="pprice" type="number" min="0" placeholder="किंमत"><label>माहिती (ऐच्छिक)</label><input id="pdesc" placeholder="उदा. उपलब्धतेनुसार"><div class="actions"><button onclick="addProduct()">उत्पादन सेव्ह करा</button><button class="light" onclick="exportProducts()">उत्पादन यादी डाउनलोड</button><button class="light" onclick="document.getElementById('admin').classList.add('hidden')">बंद करा</button></div><h2>उत्पादने व्यवस्थापन</h2><div id="manage"></div></section>
+<div class="notice">हे प्राथमिक डेमो अॅप आहे. उत्पादनांची माहिती या डिव्हाइसवर सेव्ह होते; क्लाउड सिंक, सुरक्षित Admin लॉगिन, ऑनलाइन पेमेंट, prescription upload किंवा live delivery tracking नाही. प्रत्यक्ष औषध विक्रीपूर्वी आवश्यक फार्मसी तपासणी व सुरक्षित प्रणाली उभी करा.</div>
+</main><footer>अनुष्का मेडिकल अँड जनरल स्टोअर्स</footer>
+<script>
+const defaults=[
+{name:'सामान्य औषधांची चौकशी',cat:'सामान्य औषधे',price:'',desc:'औषधाचे नाव दुकानाशी तपासा'},
+{name:'प्रिस्क्रिप्शन औषधे',cat:'सामान्य औषधे',price:'',desc:'वैध प्रिस्क्रिप्शन आवश्यक'},
+{name:'थर्मामीटर',cat:'आरोग्य साहित्य',price:'',desc:'किंमत व उपलब्धता तपासा'},
+{name:'प्राथमिक उपचार साहित्य',cat:'आरोग्य साहित्य',price:'',desc:'किंमत व उपलब्धता तपासा'},
+{name:'वैयक्तिक काळजी उत्पादने',cat:'वैयक्तिक काळजी',price:'',desc:'ब्रँड व उपलब्धता तपासा'},
+{name:'जनरल स्टोअर्स उत्पादने',cat:'जनरल स्टोअर्स',price:'',desc:'उपलब्धतेनुसार'}
+];
+let products=JSON.parse(localStorage.getItem('am_products')||'null')||defaults,cart=[],filter='सर्व';
+function save(){localStorage.setItem('am_products',JSON.stringify(products))}
+function setCat(c){filter=c;render()}
+function render(){let q=document.getElementById('search').value.toLowerCase();let a=products.map((p,i)=>({...p,i})).filter(p=>(filter==='सर्व'||p.cat===filter)&&(p.name.toLowerCase().includes(q)||p.cat.toLowerCase().includes(q)));document.getElementById('products').innerHTML=a.map(p=>`<div class="item"><div><b>${esc(p.name)}</b><small>${esc(p.cat)} · ${esc(p.desc||'')}</small>${p.price!==''?`<div class="price">₹${esc(p.price)}</div>`:'<small>किंमत दुकानाशी तपासा</small>'}</div><button onclick="addCart(${p.i})">जोडा</button></div>`).join('')||'उत्पादन सापडले नाही.';renderCart();renderManage()}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function addCart(i){cart.push(products[i]);renderCart()}
+function renderCart(){document.getElementById('cart').innerHTML=cart.length?cart.map((p,i)=>`<div class="line">${esc(p.name)} <button class="light" onclick="cart.splice(${i},1);renderCart()">काढा</button></div>`).join(''):'कार्ट रिकामी आहे.'}
+function order(){if(!cart.length)return alert('आधी उत्पादन जोडा.');let n=cust.value.trim(),ph=phone.value.trim(),ad=addr.value.trim();if(!n||!ph||!ad)return alert('नाव, मोबाईल आणि पत्ता भरा.');let msg=`नमस्कार, मला चौकशी / ऑर्डर करायची आहे.\\nनाव: ${n}\\nमोबाईल: ${ph}\\nपत्ता: ${ad}\\nउत्पादने:\\n- ${cart.map(x=>x.name+(x.price?' ₹'+x.price:'')).join('\\n- ')}\\nकृपया स्टॉक, किंमत व डिलिव्हरीची खात्री कळवा.`;location.href='https://wa.me/918208984810?text='+encodeURIComponent(msg)}
+function adminLogin(){let pin=prompt('Admin PIN टाका (पहिल्या डेमोसाठी 1234):');if(pin==='1234')document.getElementById('admin').classList.remove('hidden');else if(pin!==null)alert('PIN चुकीचा आहे.')}
+function addProduct(){let name=pname.value.trim(),price=pprice.value.trim();if(!name)return alert('उत्पादनाचे नाव भरा.');products.push({name,cat:pcat.value,price,desc:pdesc.value.trim()});save();pname.value='';pprice.value='';pdesc.value='';render();alert('उत्पादन सेव्ह झाले.')}
+function renderManage(){let el=document.getElementById('manage');if(!el)return;el.innerHTML=products.map((p,i)=>`<div class="line">${esc(p.name)} <button class="red" onclick="delProduct(${i})">काढा</button></div>`).join('')}
+function delProduct(i){if(confirm('हे उत्पादन काढायचे?')){products.splice(i,1);save();render()}}
+function exportProducts(){let b=new Blob([JSON.stringify(products,null,2)],{type:'application/json'}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download='anushka-products.json';a.click();URL.revokeObjectURL(u)}
+render();
+</script></body></html>
